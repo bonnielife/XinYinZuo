@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>亞昕 – 昕銀座招商資料</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #0d0d0d;
+      color: #e8e8e8;
+      line-height: 1.85;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,.72) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 64px 24px 52px;
+      width: 100%;
+    }
+    .hero-logo {
+      font-size: 3.4rem;
+      font-weight: 900;
+      letter-spacing: .2em;
+      color: #fff;
+      text-shadow: 0 2px 24px rgba(0,200,220,.7);
+    }
+    .hero-en {
+      font-size: 1rem;
+      letter-spacing: .35em;
+      color: #9ef5ff;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+    .hero-slogan {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 20px;
+      letter-spacing: .12em;
+    }
+    .hero-tagline {
+      font-size: .9rem;
+      color: #9ef5ff;
+      letter-spacing: .15em;
+      margin-top: 8px;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .hero-chip {
+      padding: 6px 20px;
+      border: 1.5px solid #9ef5ff80;
+      border-radius: 22px;
+      font-size: .82rem;
+      color: #9ef5ff;
+      letter-spacing: .08em;
+    }
+    .hero-rent {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffd97a;
+      margin-top: 16px;
+      letter-spacing: .05em;
+    }
+    .hero-rent span { font-size: 1rem; color: #ccc; margin-left: 6px; font-weight: 400; }
+
+    /* ── Container ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 22px 90px;
+    }
+
+    /* ── Section ── */
+    .section { margin-top: 56px; }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #00d4e8;
+      border-left: 4px solid #00d4e8;
+      padding-left: 14px;
+      margin-bottom: 22px;
+      letter-spacing: .07em;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #161616;
+      border: 1px solid #262626;
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 1rem; color: #00d4e8; margin-bottom: 10px; font-weight: 700; }
+    .card p, .card li { color: #c5c5c5; font-size: .94rem; }
+    .card ul { padding-left: 18px; }
+    .card ul li { margin-bottom: 4px; }
+
+    /* ── Photo ── */
+    .photo {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      margin-bottom: 16px;
+      object-fit: cover;
+    }
+    .photo-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .photo-row img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-caption {
+      text-align: center;
+      font-size: .78rem;
+      color: #666;
+      margin-top: -10px;
+      margin-bottom: 16px;
+    }
+
+    /* ── Key stats row ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: linear-gradient(145deg, #0c2a30, #123540);
+      border: 1px solid #00d4e830;
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+    }
+    .stat-box .val { font-size: 1.35rem; font-weight: 800; color: #00d4e8; }
+    .stat-box .lbl { font-size: .78rem; color: #7ec8d0; margin-top: 4px; letter-spacing: .04em; }
+
+    /* ── Address banner ── */
+    .addr-banner {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-left: 4px solid #ffd97a;
+      border-radius: 10px;
+      padding: 16px 22px;
+      font-size: .93rem;
+      color: #ddd;
+      margin-bottom: 16px;
+    }
+    .addr-banner strong { color: #ffd97a; }
+
+    /* ── Advantage blocks ── */
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #161616;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .adv-card .adv-title { font-size: .95rem; font-weight: 700; color: #ffd97a; margin-bottom: 10px; }
+    .adv-card ul { list-style: none; padding: 0; }
+    .adv-card ul li {
+      padding: 4px 0 4px 16px;
+      position: relative;
+      color: #c5c5c5;
+      font-size: .88rem;
+    }
+    .adv-card ul li::before { content: "▸"; position: absolute; left: 0; color: #00d4e8; }
+
+    /* ── Tenant types ── */
+    .tenant-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .tenant-card {
+      background: #161616;
+      border: 1px solid #262626;
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .tenant-no { font-size: 1.4rem; font-weight: 800; color: #00d4e830; line-height: 1; flex-shrink: 0; }
+    .tenant-text strong { font-size: .92rem; color: #e8e8e8; display: block; }
+    .tenant-text span { font-size: .8rem; color: #888; }
+
+    /* ── Space detail ── */
+    .space-block {
+      background: #161616;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 14px;
+    }
+    .space-block h3 { font-size: 1rem; color: #ffd97a; margin-bottom: 14px; font-weight: 700; }
+    .space-block ol { padding-left: 20px; }
+    .space-block ol li { color: #c5c5c5; font-size: .92rem; margin-bottom: 8px; }
+    .space-block ol li strong { color: #e8e8e8; }
+
+    /* ── Spec table ── */
+    .spec-table { width: 100%; border-collapse: collapse; font-size: .91rem; }
+    .spec-table th, .spec-table td { padding: 11px 16px; border-bottom: 1px solid #222; text-align: left; }
+    .spec-table th { color: #00d4e8; font-weight: 600; width: 38%; background: #131313; }
+    .spec-table td { color: #d0d0d0; }
+    .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: none; }
+
+    /* ── Tags ── */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      background: #001f26;
+      border: 1px solid #00d4e840;
+      color: #00d4e8;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: .81rem;
+    }
+
+    /* ── Map link ── */
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #161616;
+      border: 1px solid #262626;
+      border-radius: 10px;
+      padding: 14px 22px;
+      color: #00d4e8;
+      text-decoration: none;
+      font-size: .92rem;
+      margin-top: 4px;
+      transition: background .2s;
+    }
+    .map-link:hover { background: #1e1e1e; }
+
+    /* ── Contact ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .contact-card {
+      background: #131313;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .contact-card .icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .contact-card .ct-lbl { font-size: .76rem; color: #666; letter-spacing: .05em; margin-bottom: 4px; }
+    .contact-card .ct-val { font-size: .96rem; color: #e0e0e0; }
+
+    .cta-box {
+      background: linear-gradient(135deg, #002f38, #004550);
+      border: 1px solid #00d4e840;
+      border-radius: 14px;
+      padding: 28px 32px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .cta-box p { color: #aee8f0; font-size: .95rem; margin-bottom: 6px; }
+    .cta-box strong { font-size: 1.1rem; color: #fff; display: block; margin-top: 4px; }
+
+    /* ── Divider ── */
+    .divider { border: none; border-top: 1px solid #1c1c1c; margin: 48px 0 0; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      font-size: .76rem;
+      color: #3a3a3a;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    /* ── Gallery grid ── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+      aspect-ratio: 4/3;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <img class="hero-bg" src="亞昕昕銀座招商照片/240929.jpg" alt="昕銀座外觀" />
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-logo">昕銀座</div>
+    <div class="hero-en">YAXIN GINZA CENTRAL TOWER</div>
+    <div class="hero-slogan">獻給 慧眼獨具的新董座</div>
+    <div class="hero-tagline">林口文化三路地王 ｜ 國際旗艦商辦地標</div>
+    <div class="hero-meta">
+      <span class="hero-chip">📍 新北市林口區</span>
+      <span class="hero-chip">🏢 23 層混合式建築</span>
+      <span class="hero-chip">店面 招商中</span>
+    </div>
+    <div class="hero-rent">月租 75 萬<span>元（1F 店面）</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ══ 一、項目總覽 ══ -->
+  <div class="section">
+    <div class="section-title">一、項目總覽</div>
+
+    <div class="addr-banner">
+      <strong>地址：</strong>新北市林口區南勢里 31 鄰文化三路一段 636 號 1 樓
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="val">145.3 坪</div>
+        <div class="lbl">室內面積（1F）</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">251.47 坪</div>
+        <div class="lbl">總坪數</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">226.66 坪</div>
+        <div class="lbl">建坪</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">6 米</div>
+        <div class="lbl">1F 樓高</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">3 位</div>
+        <div class="lbl">停車位</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">23 層</div>
+        <div class="lbl">混合式建築</div>
+      </div>
+    </div>
+
+    <div class="photo-row">
+      <img src="亞昕昕銀座招商照片/240922.jpg" alt="建築外觀渲染圖" />
+      <img src="亞昕昕銀座招商照片/240923.jpg" alt="昕銀座宣傳圖" />
+    </div>
+
+    <div class="card">
+      <h3>建築概述</h3>
+      <p>
+        亞昕・昕銀座位於林口核心區域，為一棟 23 層樓的混合式建築，建築設計融合
+        <strong style="color:#e8e8e8">日系高端美學</strong>，擁有景觀空中花園、氣派大廳、會議室等完整公設，
+        適合企業辦公與品牌旗艦店進駐，是林口商務圈的全新地標。
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ 二、物件優勢 ══ -->
+  <div class="section">
+    <div class="section-title">二、物件優勢</div>
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-title">『產品獨特性』</div>
+        <ul>
+          <li>林口唯一百坪三面臨路旗艦金店面</li>
+          <li>挑高 6 米店面、三面採光落地玻璃</li>
+          <li>適合品牌展示與旗艦店規劃</li>
+        </ul>
+      </div>
+      <div class="adv-card">
+        <div class="adv-title">『便利的交通與環境』</div>
+        <ul>
+          <li>鄰近機場捷運 A9 站</li>
+          <li>周邊三井 OUTLET、家樂福、國賓影城</li>
+          <li>新北 AI 智慧產業園區帶動商機</li>
+          <li>高端住宅與企業總部林立</li>
+        </ul>
+      </div>
+      <div class="adv-card">
+        <div class="adv-title">『高規格建築與設備』</div>
+        <ul>
+          <li>獨立商住動線，確保環境品質</li>
+          <li>空中花園、會議室、交誼廳等高端公設</li>
+          <li>附設停車位，滿足現代交通需求</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 三、適合進駐的租戶類型 ══ -->
+  <div class="section">
+    <div class="section-title">三、適合進駐的租戶類型</div>
+    <div class="tenant-list">
+      <div class="tenant-card">
+        <div class="tenant-no">01</div>
+        <div class="tenant-text">
+          <strong>科技與創新企業</strong>
+          <span>高規格辦公空間，助力企業發展</span>
+        </div>
+      </div>
+      <div class="tenant-card">
+        <div class="tenant-no">02</div>
+        <div class="tenant-text">
+          <strong>精品零售、旗艦店</strong>
+          <span>林口高端消費市場，帶動品牌效益</span>
+        </div>
+      </div>
+      <div class="tenant-card">
+        <div class="tenant-no">03</div>
+        <div class="tenant-text">
+          <strong>醫美診所、健康產業</strong>
+          <span>鄰近長庚醫療圈，吸引精準客群</span>
+        </div>
+      </div>
+      <div class="tenant-card">
+        <div class="tenant-no">04</div>
+        <div class="tenant-text">
+          <strong>金融、法律、顧問業</strong>
+          <span>高端企業進駐，打造專業形象</span>
+        </div>
+      </div>
+      <div class="tenant-card">
+        <div class="tenant-no">05</div>
+        <div class="tenant-text">
+          <strong>餐飲連鎖集團</strong>
+          <span>商圈成熟，穩定人潮</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 四、空間詳情 ══ -->
+  <div class="section">
+    <div class="section-title">四、空間詳情</div>
+
+    <div class="space-block">
+      <h3>（一）商業空間 — 1 樓店面</h3>
+      <ol>
+        <li><strong>樓高：</strong>高達 6 米，空間開闊，可靈活規劃裝修，無論是大型旗艦店還是特色小店，都能完美容納。</li>
+        <li><strong>面積：</strong>室內 145.3 坪，建坪 226.66 坪；詳細建坪、主建物、附屬面積等資料可依需求提供。</li>
+        <li><strong>位置：</strong>位於文化三路林口核心地段，三面臨路，人流量大，商業氛圍濃厚，能快速吸引客源，提升商業曝光度。</li>
+      </ol>
+    </div>
+
+    <div class="space-block">
+      <h3>（二）辦公空間 — 2–9 樓一般事務所</h3>
+      <ol>
+        <li><strong>樓高：</strong>每層樓高 3.6 米，通透明亮，營造舒適寬敞的辦公環境。</li>
+        <li><strong>面積選擇：</strong>多種面積區間可供選擇，可依公司規模與發展需求自由挑選。</li>
+        <li><strong>配套設施：</strong>多部高速電梯；共 6 個停車位（含 3 個充電車位），解決停車問題。</li>
+      </ol>
+    </div>
+
+    <div class="space-block">
+      <h3>（三）公設層 — 10 樓</h3>
+      <ol>
+        <li><strong>設計風格：</strong>樓高 6 米，日系風格設計，大氣雅致。接待大廳奢華氣派；中庭花園、空中花園綠意盎然。</li>
+        <li><strong>功能區域：</strong>交誼廳、會議室、閱覽室、視聽室、親子遊戲區、兒童遊戲區、信箱區、曬被區等多功能空間。</li>
+        <li><strong>特色設施：</strong>全透明景觀空中飄浮水遊池，工作之餘可游泳放鬆，俯瞰林口美景。</li>
+      </ol>
+      <img class="photo" src="亞昕昕銀座招商照片/240930.jpg" alt="10F 空中花園公設" style="margin-top:16px; max-height:320px;" />
+      <p class="photo-caption">10F 景觀空中花園實景示意</p>
+    </div>
+  </div>
+
+  <!-- ══ 五、交通優勢 ══ -->
+  <div class="section">
+    <div class="section-title">五、交通優勢</div>
+    <div class="card">
+      <h3>地理位置</h3>
+      <p>
+        林口正核心黃金商圈，緊鄰麥當勞、家樂福商場、ASML、AAIA 美國學校、國賓影城、運動公園。
+        鄰近捷運 A9 站及高速公路，輕鬆暢達台北市區及新北市各區。
+        周邊多條公交線路交匯，形成立體化交通網絡，員工通勤、客戶訪問極其便捷。
+      </p>
+    </div>
+    <div class="tags">
+      <span class="tag">捷運 A9 站</span>
+      <span class="tag">高速公路直達</span>
+      <span class="tag">三井 OUTLET</span>
+      <span class="tag">家樂福商圈</span>
+      <span class="tag">國賓影城</span>
+      <span class="tag">ASML 周邊</span>
+      <span class="tag">AAIA 美國學校</span>
+    </div>
+    <br>
+    <img class="photo" src="亞昕昕銀座招商照片/截圖 2026-06-03 晚上10.48.17.png" alt="林口商圈地圖" />
+    <p class="photo-caption">林口核心商圈地理位置示意圖 — 鄰近捷運 A8、A9 站</p>
+    <a class="map-link" href="https://maps.app.goo.gl/pqsY38DzQUfRpyPp8" target="_blank">
+      🗺 在 Google Maps 查看位置
+    </a>
+  </div>
+
+  <!-- ══ 六、平面圖 ══ -->
+  <div class="section">
+    <div class="section-title">六、平面圖</div>
+
+    <img class="photo" src="亞昕昕銀座招商照片/240924.jpg" alt="A1 店面配置平面圖" />
+    <p class="photo-caption">A1 店面基本資料：主建物 144.07 坪 ｜ 陽台 1.23 坪 ｜ 公設 81.36 坪 ｜ 合計 226.66 坪</p>
+
+    <img class="photo" src="亞昕昕銀座招商照片/240931.jpg" alt="一層平面圖詳細" style="margin-top:4px;" />
+    <p class="photo-caption">一層平面圖（含商業動線、住宅動線配置）</p>
+
+    <div class="photo-row" style="margin-top:4px;">
+      <div>
+        <img src="亞昕昕銀座招商照片/240933.jpg" alt="A1 店面尺寸圖" style="border-radius:10px; width:100%;" />
+        <p class="photo-caption" style="margin-top:6px;">A1 店面尺寸圖</p>
+      </div>
+      <div>
+        <img src="亞昕昕銀座招商照片/240932.jpg" alt="B2 停車場平面圖" style="border-radius:10px; width:100%;" />
+        <p class="photo-caption" style="margin-top:6px;">B2 停車場平面圖</p>
+      </div>
+    </div>
+
+    <div style="background:#161616; border:1px solid #262626; border-radius:12px; padding:16px; margin-top:8px;">
+      <table class="spec-table">
+        <tr><th>1F 店面</th><td>三面臨路，挑高 6 米，落地玻璃採光</td></tr>
+        <tr><th>2–9F 辦公</th><td>一般事務所，樓高 3.6 米</td></tr>
+        <tr><th>10F 公設</th><td>空中花園、泳池、會議室、親子遊戲區</td></tr>
+        <tr><th>停車位</th><td>共 3 個（含充電車位）</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ 七、外觀環境 ══ -->
+  <div class="section">
+    <div class="section-title">七、外觀環境</div>
+    <img class="photo" src="亞昕昕銀座招商照片/240934.jpg" alt="昕銀座施工現場外觀" />
+    <p class="photo-caption">昕銀座施工現場外觀 — 林口文化三路</p>
+    <div class="card" style="margin-top:8px;">
+      <p>
+        昕銀座外觀以現代玻璃帷幕與精緻鋼構為主調，整體建築形象大氣。
+        融合日系銀座風格與台北都市美學，在林口文化三路街道視覺上極具辨識度，
+        預計完工後將成為林口商圈全新地標建築。
+      </p>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ 八、聯繫方式 ══ -->
+  <div class="section">
+    <div class="section-title">八、聯繫方式</div>
+
+    <div class="cta-box">
+      <p>如果您對亞昕・昕銀座的租賃空間感興趣，歡迎隨時與我們聯繫。</p>
+      <strong>期待您的加入，共同打造林口商務新地標！</strong>
+    </div>
+
+    <br>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="icon">🏢</div>
+        <div class="ct-lbl">仲介單位</div>
+        <div class="ct-val">中信房屋<br>文山木新加盟店</div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">👤</div>
+        <div class="ct-lbl">負責人</div>
+        <div class="ct-val">唐邦寧</div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📱</div>
+        <div class="ct-lbl">手機</div>
+        <div class="ct-val">0908-694-988</div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">💬</div>
+        <div class="ct-lbl">LINE ID</div>
+        <div class="ct-val">0908694988</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  亞昕 GINZA CENTRAL TOWER &nbsp;|&nbsp; 昕銀座招商資料 &nbsp;|&nbsp; 中信房屋文山木新加盟店 · 唐邦寧 0908-694-988
+  <br>僅供商業洽談參考，實際規格以正式合約為準
+</footer>
+
+</body>
+</html>
